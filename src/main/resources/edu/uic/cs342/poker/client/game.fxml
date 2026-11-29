@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.uic.cs342.poker.client.GameController"
+            styleClass="screen">
+    <top>
+        <VBox>
+            <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="10">
+                <Label text="Three Card Poker" styleClass="app-name"/>
+                <Label fx:id="playerLabel" styleClass="app-sub"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="connectionPill" styleClass="pill"/>
+                <Button fx:id="disconnectButton" text="Disconnect" onAction="#handleDisconnect" styleClass="secondary"/>
+            </HBox>
+            <HBox fx:id="lostBanner" styleClass="lost-banner" alignment="CENTER_LEFT" spacing="10"
+                  visible="false" managed="false">
+                <Label fx:id="lostText" styleClass="lost-text" wrapText="true" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button fx:id="backButton" text="Back to Connect" onAction="#handleBackToConnect" styleClass="secondary"/>
+                <Button fx:id="reconnectButton" text="Reconnect" onAction="#handleReconnect" styleClass="primary"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="12">
+            <padding><Insets top="14" right="20" bottom="16" left="20"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="6">
+                <Label fx:id="step0" text="1 Bet" styleClass="step"/>
+                <Label fx:id="step1" text="2 Decide" styleClass="step"/>
+                <Label fx:id="step2" text="3 Result" styleClass="step"/>
+            </HBox>
+            <HBox fx:id="statusBar" styleClass="status" alignment="CENTER_LEFT" spacing="12">
+                <Label fx:id="statusTag" styleClass="status-tag"/>
+                <Label fx:id="statusText" styleClass="status-text" wrapText="true" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            </HBox>
+            <VBox styleClass="dealer-area" alignment="CENTER" spacing="8">
+                <Label text="DEALER" styleClass="section-label"/>
+                <HBox fx:id="dealerCards" alignment="CENTER" spacing="10"/>
+                <Label fx:id="dealerInfo" styleClass="dealer-info"/>
+            </VBox>
+            <HBox spacing="14" VBox.vgrow="ALWAYS">
+                <VBox styleClass="player-panel, active" spacing="12" HBox.hgrow="ALWAYS">
+                    <Label text="Your hand" styleClass="player-name"/>
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <HBox fx:id="playerCards" spacing="10"/>
+                        <Label fx:id="handNameLabel" styleClass="hand-name"/>
+                    </HBox>
+                    <HBox spacing="10">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Ante" styleClass="field-label"/>
+                            <TextField fx:id="anteField" promptText="5 to 25"/>
+                            <Label fx:id="anteHint" styleClass="field-hint"/>
+                        </VBox>
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Pair Plus (optional)" styleClass="field-label"/>
+                            <TextField fx:id="pairPlusField" promptText="blank = no bet"/>
+                            <Label fx:id="pairPlusHint" styleClass="field-hint"/>
+                        </VBox>
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Play" styleClass="field-label"/>
+                            <Label fx:id="playAmount" styleClass="readonly-amount" maxWidth="Infinity"/>
+                            <Label text="Equals Ante" styleClass="field-hint"/>
+                        </VBox>
+                    </HBox>
+                    <HBox spacing="10">
+                        <Button fx:id="betButton" text="Place Bet" onAction="#handleBet" styleClass="primary" defaultButton="true"/>
+                        <Button fx:id="playButton" text="Play" onAction="#handlePlay" styleClass="primary"/>
+                        <Button fx:id="foldButton" text="Fold" onAction="#handleFold" styleClass="secondary"/>
+                    </HBox>
+                </VBox>
+                <VBox spacing="10" prefWidth="330" minWidth="290">
+                    <VBox styleClass="info-box">
+                        <Label text="TOTAL WINNINGS" styleClass="section-label"/>
+                        <Label fx:id="winningsLabel" styleClass="big-number"/>
+                    </VBox>
+                    <VBox styleClass="info-box" spacing="2">
+                        <Label text="CURRENT WAGERS" styleClass="section-label"/>
+                        <HBox><Label text="Ante" styleClass="hint"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="wagerAnte" styleClass="wager-value"/></HBox>
+                        <HBox><Label text="Pair Plus" styleClass="hint"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="wagerPairPlus" styleClass="wager-value"/></HBox>
+                        <HBox><Label text="Play" styleClass="hint"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="wagerPlay" styleClass="wager-value"/></HBox>
+                    </VBox>
+                    <VBox styleClass="info-box" spacing="4" VBox.vgrow="ALWAYS">
+                        <Label text="SERVER MESSAGES" styleClass="section-label"/>
+                        <ListView fx:id="messageList" styleClass="messages" VBox.vgrow="ALWAYS" prefHeight="120"/>
+                    </VBox>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

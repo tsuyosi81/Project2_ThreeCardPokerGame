@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.uic.cs342.poker.client.ConnectController"
+            styleClass="screen">
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="10">
+            <Label text="Three Card Poker" styleClass="app-name"/>
+            <Label text="· Client" styleClass="app-sub"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="connectionPill" styleClass="pill, pill-mute"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox alignment="CENTER">
+            <VBox styleClass="connect-box" spacing="12" maxWidth="460">
+                <Label text="Connect to a poker server" styleClass="connect-title"/>
+                <Label text="You play your own hand against the server's dealer. The server deals, checks bets and decides every result."
+                       styleClass="hint" wrapText="true"/>
+                <VBox spacing="4">
+                    <Label text="Server host or IP" styleClass="field-label"/>
+                    <TextField fx:id="hostField"/>
+                    <Label fx:id="hostHint" styleClass="field-hint"/>
+                </VBox>
+                <HBox spacing="10">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Port" styleClass="field-label"/>
+                        <TextField fx:id="portField"/>
+                        <Label fx:id="portHint" styleClass="field-hint"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Player name" styleClass="field-label"/>
+                        <TextField fx:id="nameField" promptText="Your name"/>
+                        <Label fx:id="nameHint" styleClass="field-hint"/>
+                    </VBox>
+                </HBox>
+                <Button fx:id="connectButton" text="Connect" onAction="#handleConnect"
+                        styleClass="primary" defaultButton="true"/>
+                <VBox fx:id="errorBox" styleClass="error-box" spacing="2">
+                    <Label fx:id="errorTitle" styleClass="error-title"/>
+                    <Label fx:id="errorText" styleClass="error-body" wrapText="true"/>
+                </VBox>
+                <Label fx:id="statusLabel" styleClass="hint" wrapText="true"/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

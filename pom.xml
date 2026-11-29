@@ -8,15 +8,28 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <javafx.version>25.0.2</javafx.version>
     <junit.version>5.12.2</junit.version>
+    <testfx.version>4.0.18</testfx.version>
   </properties>
   <dependencies>
     <dependency><groupId>org.openjfx</groupId><artifactId>javafx-controls</artifactId><version>${javafx.version}</version></dependency>
     <dependency><groupId>org.openjfx</groupId><artifactId>javafx-fxml</artifactId><version>${javafx.version}</version></dependency>
     <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>${junit.version}</version><scope>test</scope></dependency>
+    <dependency><groupId>org.testfx</groupId><artifactId>testfx-core</artifactId><version>${testfx.version}</version><scope>test</scope></dependency>
+    <dependency><groupId>org.testfx</groupId><artifactId>testfx-junit5</artifactId><version>${testfx.version}</version><scope>test</scope></dependency>
   </dependencies>
   <build><plugins>
     <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.14.0</version><configuration><release>25</release></configuration></plugin>
-    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.3</version><configuration><useModulePath>true</useModulePath></configuration></plugin>
-    <plugin><groupId>org.openjfx</groupId><artifactId>javafx-maven-plugin</artifactId><version>0.0.8</version><configuration><mainClass>edu.uic.cs342.poker/edu.uic.cs342.poker.Main</mainClass></configuration></plugin>
+    <!-- TestFX runs on the classpath; it needs reflective access that the module path would block -->
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.3</version><configuration><useModulePath>false</useModulePath></configuration></plugin>
+    <plugin>
+      <groupId>org.openjfx</groupId><artifactId>javafx-maven-plugin</artifactId><version>0.0.8</version>
+      <configuration><mainClass>edu.uic.cs342.poker/edu.uic.cs342.poker.client.ClientApp</mainClass></configuration>
+      <executions>
+        <!-- mvn javafx:run@server -->
+        <execution><id>server</id><configuration><mainClass>edu.uic.cs342.poker/edu.uic.cs342.poker.server.ServerApp</mainClass></configuration></execution>
+        <!-- mvn javafx:run@client  (run once per player) -->
+        <execution><id>client</id><configuration><mainClass>edu.uic.cs342.poker/edu.uic.cs342.poker.client.ClientApp</mainClass></configuration></execution>
+      </executions>
+    </plugin>
   </plugins></build>
 </project>

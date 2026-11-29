@@ -1,0 +1,109 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"16px","primaryColor":"#ffffff","primaryBorderColor":"#1f2328","primaryTextColor":"#1f2328","lineColor":"#1f2328","edgeLabelBackground":"#ffffff","classText":"#1f2328"},"class":{"hideEmptyMembersBox":true}}}%%
+classDiagram
+    direction LR
+    class Application {
+        <<JavaFX>>
+    }
+    class ServerApp {
+        -controller : ServerController
+        +start(stage : Stage) void
+    }
+    class ServerController {
+        <<FXML controller>>
+        -server : PokerServer
+        -clientList : ListView~ClientInfo~
+        -logList : ListView~String~
+        -handleStart() void
+        -handleStop() void
+    }
+    class ServerEvents {
+        <<interface>>
+        +onLog(type : LogType, text : String) void
+        +onClientsChanged(clients : List~ClientInfo~) void
+    }
+    class PokerServer {
+        <<accept thread>>
+        -port : int
+        -serverSocket : ServerSocket
+        -running : boolean
+        -nextId : AtomicInteger
+        +start() void
+        +run() void
+        +stop() void
+    }
+    class ClientRegistry {
+        <<SHARED MUTABLE STATE>>
+        -clients : HashMap~Integer, ClientHandler~
+        +add(h : ClientHandler) void
+        +remove(id : int) ClientHandler
+        +claimName(id : int, name : String) boolean
+        +snapshot() List~ClientInfo~
+    }
+    class ClientHandler {
+        <<one thread per client>>
+        -clientId : int
+        -socket : Socket
+        -session : GameSession
+        +run() void
+        +send(line : String) void
+    }
+    class ClientInfo {
+        <<record>>
+        +id : int
+        +name : String
+        +winnings : int
+    }
+    class GameSession {
+        -player : Player
+        -dealer : Dealer
+        +placeBet(ante : int, pairPlus : int) void
+        +play() RoundResult
+        +fold() RoundResult
+        +newRound() void
+    }
+    class Player {
+        -name : String
+        -hand : ArrayList~Card~
+        -anteBet : int
+        -pairPlusBet : int
+        -totalWinnings : int
+    }
+    class Dealer {
+        -theDeck : Deck
+        -dealersHand : ArrayList~Card~
+        +dealHand() ArrayList~Card~
+    }
+    class Deck {
+        +newDeck() void
+    }
+    class Card {
+        -suit : char
+        -value : int
+    }
+    class ThreeCardLogic {
+        +evalHand(hand : ArrayList~Card~)$ int
+        +evalPPWinnings(hand : ArrayList~Card~, bet : int)$ int
+        +compareHands(dealer : ArrayList~Card~, player : ArrayList~Card~)$ int
+    }
+    class Protocol {
+        <<shared with client>>
+        +parse(line : String)$ Message
+    }
+
+    Application <|-- ServerApp
+    ServerApp --> ServerController
+    ServerEvents <|.. ServerController
+    ServerController --> PokerServer : start / stop
+    PokerServer --> "1" ClientRegistry
+    PokerServer ..> ClientHandler : creates thread per socket
+    ClientRegistry o-- "0..*" ClientHandler
+    ClientRegistry ..> ClientInfo : copies
+    ClientHandler --> "1" GameSession
+    ClientHandler ..> ServerEvents : reports
+    ClientHandler ..> Protocol
+    GameSession --> Player
+    GameSession --> Dealer
+    GameSession ..> ThreeCardLogic : rules and payouts
+    Dealer --> Deck
+    Deck o-- Card
+    Player o-- Card

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.uic.cs342.poker.client.ResultsController"
+            styleClass="screen">
+    <top>
+        <VBox>
+            <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="10">
+                <Label text="Three Card Poker" styleClass="app-name"/>
+                <Label fx:id="playerLabel" styleClass="app-sub"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="connectionPill" styleClass="pill"/>
+            </HBox>
+            <HBox fx:id="lostBanner" styleClass="lost-banner" alignment="CENTER_LEFT" spacing="10"
+                  visible="false" managed="false">
+                <Label fx:id="lostText" styleClass="lost-text" wrapText="true" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button text="Reconnect" onAction="#handleReconnect" styleClass="primary"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="14">
+            <padding><Insets top="16" right="24" bottom="8" left="24"/></padding>
+            <Label text="Round results" styleClass="results-title"/>
+            <HBox fx:id="banner" styleClass="status" alignment="CENTER_LEFT" spacing="12">
+                <Label fx:id="bannerTag" styleClass="status-tag"/>
+                <Label fx:id="bannerText" styleClass="banner-text" wrapText="true" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            </HBox>
+            <VBox styleClass="dealer-area" spacing="10">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label text="YOU" styleClass="section-label" minWidth="64"/>
+                    <HBox fx:id="playerCards" spacing="8"/>
+                    <Label fx:id="playerHand" styleClass="dealer-summary"/>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label text="DEALER" styleClass="section-label" minWidth="64"/>
+                    <HBox fx:id="dealerCards" spacing="8"/>
+                    <Label fx:id="dealerHand" styleClass="dealer-summary"/>
+                </HBox>
+            </VBox>
+            <GridPane fx:id="payoutTable" styleClass="results-table"/>
+        </VBox>
+    </center>
+    <bottom>
+        <HBox styleClass="footer" alignment="CENTER_LEFT" spacing="12">
+            <VBox styleClass="info-box" minWidth="200">
+                <Label text="TOTAL WINNINGS" styleClass="section-label"/>
+                <Label fx:id="winningsLabel" styleClass="big-number"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="disconnectButton" text="Disconnect" onAction="#handleDisconnect" styleClass="secondary"/>
+            <Button fx:id="newRoundButton" text="New Round" onAction="#handleNewRound"
+                    styleClass="primary" defaultButton="true"/>
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,112 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"16px","primaryColor":"#ffffff","primaryBorderColor":"#1f2328","primaryTextColor":"#1f2328","lineColor":"#1f2328","edgeLabelBackground":"#ffffff","classText":"#1f2328"},"class":{"hideEmptyMembersBox":true}}}%%
+classDiagram
+    direction LR
+    class Application {
+        <<JavaFX>>
+    }
+    class ClientApp {
+        -context : ClientContext
+        +start(stage : Stage) void
+    }
+    class SceneNavigator {
+        -scene : Scene
+        -current : Screen
+        +show(screen : Screen) void
+    }
+    class Screen {
+        <<enumeration>>
+        START
+        CONNECT
+        GAME
+        RESULTS
+    }
+    class StartController {
+        <<FXML controller>>
+        -handleStart() void
+        -handleHowToPlay() void
+        -handleExit() void
+    }
+    class ConnectController {
+        <<FXML controller>>
+        -hostField : TextField
+        -nameField : TextField
+        -handleConnect() void
+    }
+    class GameController {
+        <<FXML controller>>
+        -anteField : TextField
+        -pairPlusField : TextField
+        -handleBet() void
+        -handlePlay() void
+        -handleFold() void
+    }
+    class ResultsController {
+        <<FXML controller>>
+        -handleNewRound() void
+        -handleDisconnect() void
+    }
+    class ClientContext {
+        -state : ClientGameState
+        -connection : ServerConnection
+        -navigator : SceneNavigator
+        +connect(host : String, port : int, name : String) void
+        +placeBet(ante : int, pairPlus : int) void
+        +play() void
+        +fold() void
+        +newRound() void
+    }
+    class ServerConnection {
+        <<interface>>
+        +connect(host : String, port : int, l : ConnectionListener) void
+        +send(line : String) void
+        +disconnect() void
+    }
+    class SocketServerConnection {
+        <<network worker threads>>
+        -socket : Socket
+        -writer : ExecutorService
+        +connect(host : String, port : int, l : ConnectionListener) void
+        +send(line : String) void
+    }
+    class ConnectionListener {
+        <<interface>>
+        +onMessage(line : String) void
+        +onDisconnected(reason : String) void
+    }
+    class MessageProcessor {
+        <<uses Platform.runLater>>
+        -context : ClientContext
+        +onMessage(line : String) void
+    }
+    class ClientGameState {
+        <<JavaFX thread only>>
+        ~phase : String
+        ~cards : List~String~
+        ~winnings : int
+        ~connected : boolean
+        +addListener(r : Runnable) void
+    }
+    class Protocol {
+        <<shared with server>>
+        +parse(line : String)$ Message
+    }
+
+    Application <|-- ClientApp
+    ClientApp ..> ClientContext : creates
+    ClientApp ..> SceneNavigator : creates
+    SceneNavigator --> Screen
+    SceneNavigator ..> StartController : loads FXML
+    SceneNavigator ..> ConnectController : loads FXML
+    SceneNavigator ..> GameController : loads FXML
+    SceneNavigator ..> ResultsController : loads FXML
+    StartController --> ClientContext
+    ConnectController --> ClientContext
+    GameController --> ClientContext
+    ResultsController --> ClientContext
+    ClientContext --> ServerConnection
+    ClientContext --> ClientGameState
+    ServerConnection <|.. SocketServerConnection
+    ConnectionListener <|.. MessageProcessor
+    SocketServerConnection ..> ConnectionListener : calls from worker thread
+    MessageProcessor --> ClientGameState : updates on JavaFX thread
+    MessageProcessor ..> Protocol : parses

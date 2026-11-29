@@ -1,0 +1,31 @@
+.root {
+    -bg: #f4f6f8; -surface: #ffffff; -bar: #e9ecef; -ink: #1f2328; -muted: #5c636a;
+    -line: #c4cad0; -accent: #2457c5; -ok: #17663a; -err: #b42318; -focus: #e0a800;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: -bg;
+}
+.screen { -fx-background-color: -bg; }
+.label { -fx-text-fill: -ink; }
+.top-bar { -fx-background-color: -bar; -fx-border-color: transparent transparent -line transparent; -fx-padding: 10 20 10 20; }
+.app-name { -fx-font-size: 17px; -fx-font-weight: bold; }
+.app-sub { -fx-text-fill: -muted; -fx-font-size: 15px; }
+.field-label { -fx-text-fill: -muted; }
+.button { -fx-font-weight: bold; -fx-padding: 7 16 7 16; -fx-background-radius: 6; -fx-border-radius: 6; -fx-cursor: hand; }
+.button.primary { -fx-background-color: -accent; -fx-text-fill: white; }
+.button.secondary { -fx-background-color: -surface; -fx-text-fill: -ink; -fx-border-color: -ink; -fx-border-width: 1.5; }
+.button:disabled { -fx-opacity: 1; -fx-background-color: -bar; -fx-text-fill: -muted; -fx-border-color: -line; -fx-border-style: segments(5, 4); -fx-border-width: 1.5; }
+.button:focused, .text-field:focused { -fx-border-color: -focus; -fx-border-width: 3; -fx-border-style: solid; }
+.text-field { -fx-background-color: -surface; -fx-border-color: -ink; -fx-border-width: 1.5; -fx-border-radius: 4; -fx-background-radius: 4; }
+.stat { -fx-background-color: -surface; -fx-border-color: -line; -fx-border-width: 1.5; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10 14 10 14; -fx-spacing: 2; }
+.stat-label, .section-label { -fx-text-fill: -muted; -fx-font-size: 11px; -fx-font-weight: bold; }
+.stat-value { -fx-font-size: 22px; -fx-font-weight: bold; }
+.status-running { -fx-text-fill: -ok; }
+.status-stopped { -fx-text-fill: -muted; }
+.error-text { -fx-text-fill: -err; -fx-font-weight: bold; }
+.list-view { -fx-background-color: -surface; -fx-border-color: -line; -fx-border-width: 1.5; -fx-border-radius: 6; -fx-background-radius: 6; }
+.list-cell { -fx-font-family: "Consolas", "Menlo", monospace; -fx-font-size: 12.5px; -fx-padding: 5 8 5 8; }
+.list-cell.log-error { -fx-text-fill: -err; -fx-font-weight: bold; }
+.list-cell.log-game { -fx-text-fill: -accent; }
+.list-cell.log-connection { -fx-text-fill: -ok; }
+.list-cell.log-error:selected, .list-cell.log-game:selected, .list-cell.log-connection:selected { -fx-text-fill: white; }
